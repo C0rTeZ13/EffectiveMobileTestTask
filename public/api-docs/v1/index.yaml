@@ -1,0 +1,87 @@
+openapi: 3.0.0
+info:
+  title: OnlyTestTask
+  version: 1.0.0
+  description: API для управления задачами
+
+servers:
+  - url: http://localhost:8000/api
+    description: Development Server
+
+tags:
+  - name: auth
+    description: Авторизация
+  - name: tasks
+    description: Операции с задачами
+
+paths:
+  /auth/register:
+    $ref: "./auth/paths.yaml#/Register"
+  /auth/login:
+    $ref: "./auth/paths.yaml#/Login"
+  /auth/user:
+    $ref: "./auth/paths.yaml#/User"
+
+  /tasks:
+    $ref: "./tasks/paths.yaml#/Tasks"
+  /tasks/{id}:
+    $ref: "./tasks/paths.yaml#/TasksOne"
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    StatusEnum:
+      $ref: './tasks/enums/task_status_enum.yaml'
+    EmptyDataResponse:
+      type: object
+      properties:
+        data:
+          type: object
+          nullable: true
+        meta:
+          type: object
+      required:
+        - data
+
+  responses:
+    BadRequest:
+      description: Bad request
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+                example: "Ошибка валидации"
+    Unauthorized:
+      description: Not authorized
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+                example: "Unauthenticated."
+    DeleteResponse:
+      description: Delete success
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/EmptyDataResponse'
+    NotFound:
+      description: Not Found
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+                example: "Not found."

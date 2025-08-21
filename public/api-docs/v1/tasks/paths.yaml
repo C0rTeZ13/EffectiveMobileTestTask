@@ -1,0 +1,118 @@
+Tasks:
+  post:
+    tags:
+      - tasks
+    security:
+      - bearerAuth: [ ]
+    operationId: createTask
+    summary: Creating an object of Task
+    description: Creating an object of Task
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: './schemas/tasks.yaml#/CreateTaskRequest'
+    responses:
+      "201":
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              $ref: './schemas/tasks.yaml#/TaskResponse'
+      "400":
+        $ref: '../index.yaml#/components/responses/BadRequest'
+  get:
+    tags:
+      - tasks
+    security:
+      - bearerAuth: [ ]
+    operationId: getTasks
+    summary: List of objects of Task
+    description: List of objects of Task
+    responses:
+      "200":
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              $ref: './schemas/tasks.yaml#/TasksResponse'
+      "400":
+        $ref: '../index.yaml#/components/responses/BadRequest'
+
+TasksOne:
+  get:
+    tags:
+      - tasks
+    security:
+      - bearerAuth: [ ]
+    operationId: getTask
+    summary: Get the objects of Task by id
+    description: Get the objects of Task by id
+    parameters:
+      - $ref: '#/PathId'
+    responses:
+      "200":
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              $ref: './schemas/tasks.yaml#/TaskResponse'
+      "404":
+        $ref: '../index.yaml#/components/responses/NotFound'
+  patch:
+    tags:
+      - tasks
+    security:
+      - bearerAuth: [ ]
+    operationId: patchTask
+    summary: Patching an objects of Task
+    description: Patching an objects of Task
+    parameters:
+      - $ref: '#/PathId'
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: './schemas/tasks.yaml#/PatchTaskRequest'
+    responses:
+      "200":
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              $ref: './schemas/tasks.yaml#/TaskResponse'
+      "400":
+        $ref: '../index.yaml#/components/responses/BadRequest'
+      "404":
+        $ref: '../index.yaml#/components/responses/NotFound'
+  delete:
+    tags:
+      - tasks
+    security:
+      - bearerAuth: [ ]
+    operationId: deleteTask
+    summary: Deleting an objects of Task
+    description: Deleting an objects of Task
+    parameters:
+      - $ref: '#/PathId'
+    responses:
+      "200":
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              $ref: '../index.yaml#/components/schemas/EmptyDataResponse'
+      "404":
+        $ref: '../index.yaml#/components/responses/NotFound'
+
+PathId:
+  in: path
+  name: id
+  required: true
+  schema:
+    type: integer
+    minimum: 1
+  description: Numeric id
+  example: 1

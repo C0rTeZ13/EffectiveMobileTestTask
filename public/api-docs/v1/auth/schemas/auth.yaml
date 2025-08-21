@@ -1,0 +1,44 @@
+Register:
+  type: object
+  properties:
+    name:
+      type: string
+      example: "Иван Иванов"
+    email:
+      type: string
+      format: email
+      example: "ivan@example.com"
+    password:
+      type: string
+      format: password
+      example: "secret"
+  required:
+    - name
+    - email
+    - password
+
+Login:
+  type: object
+  properties:
+    email:
+      type: string
+      example: "ivan@example.com"
+    password:
+      type: string
+      example: "secret"
+  required:
+    - email
+    - password
+
+User:
+  type: object
+  properties:
+    id:
+      type: integer
+      example: 5
+    name:
+      type: string
+      example: "Иван Иванов"
+    email:
+      type: string
+      example: "ivan@example.com"

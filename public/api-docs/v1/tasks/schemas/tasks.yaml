@@ -1,0 +1,58 @@
+TaskReadonlyProperties:
+  type: object
+  properties:
+    id:
+      type: int
+      example: 1
+  required:
+    - id
+
+TaskFillableProperties:
+  type: object
+  properties:
+    title:
+      type: string
+      example: Title
+    description:
+      type: string
+      example: Description
+    status:
+      description: Task status
+      allOf:
+        - type: integer
+        - $ref: '../enums/task_status_enum.yaml'
+      example: 1
+
+TaskFillableRequiredProperties:
+  required:
+    - title
+    - description
+
+Task:
+  allOf:
+    - $ref: '#/TaskReadonlyProperties'
+    - $ref: '#/TaskFillableProperties'
+    - $ref: '#/TaskFillableRequiredProperties'
+
+CreateTaskRequest:
+  allOf:
+    - $ref: '#/TaskFillableProperties'
+    - $ref: '#/TaskFillableRequiredProperties'
+
+PatchTaskRequest:
+  allOf:
+    - $ref: '#/TaskFillableProperties'
+
+TaskResponse:
+  type: object
+  properties:
+    data:
+      $ref: '#/Task'
+
+TasksResponse:
+  type: object
+  properties:
+    data:
+      type: array
+      items:
+        $ref: '#/Task'

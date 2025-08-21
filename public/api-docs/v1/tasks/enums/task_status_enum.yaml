@@ -1,0 +1,19 @@
+type: integer
+description: |
+  Статус задачи:
+    * `1` - Ожидает выполнения
+    * `2` - Выполняется
+    * `3` - Выполнена
+enum:
+  - 1
+  - 2
+  - 3
+x-enum-varnames:
+  - WAITING
+  - ACTIVE
+  - READY
+x-enum-descriptions:
+  - Ожидает выполнения
+  - Выполняется
+  - Выполнена
+example: 1
